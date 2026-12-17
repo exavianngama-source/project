@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!--
+      Final Project - Massive Gains Club
+      Page: About Us 
+      Author: Exaviann Gama
+      Date: 12/17/26
+   -->
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>About Us | Massive Gains Club</title>
+
+   <link href="https://fonts.googleapis.com/css2?family=Francois+One&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+
+   <!-- Favicon, shared stylesheet, and shared Javascript file (same on all 3 pages) -->
+   <link rel="icon" href="favicon.ico">
+   <link rel="stylesheet" href="css/styles.css">
+   <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<div id="container">
+
+   <header>
+      <a href="index.html"><img src="images/logo.png" alt="Massive Gains Club logo"></a>
+      <div class="brand">
+         <h1>Massive Gains Club</h1>
+         <p class="tagline">Build strength. Build habits.</p>
+      </div>
+   </header>
+
+   <nav>
+      <ul>
+         <li><a href="index.html" class="active" aria-current="page">About Us</a></li>
+         <li><a href="register.html">Membership Registration</a></li>
+         <li><a href="creativity.html">Creativity Page</a></li>
+      </ul>
+   </nav>
+
+   <figure id="hero">
+      <img src="images/hero.jpg" alt="Person about to lift a barbell in the gym">
+      <figcaption>One of our members powerlifting</figcaption>
+   </figure>
+
+   <main>
+
+      <!-- Our Story & Mission: 3 paragraphs plus an aside member spotlight -->
+      <section id="story" class="clearfix">
+         <h2>Our Story &amp; Mission</h2>
+
+         <!-- The aside comes first in the code so it can float to the right of the paragraphs -->
+         <aside class="spotlight">
+            <h3>Member Spotlight</h3>
+            <p>Massive Gains has pushed me to my limits in the best way possible! I feel great physically and mentally and everybody in my life sees the change. The women's only classes are what caught my interest and I was not disappointed.</p>
+            <p class="author">&mdash; Jessica Flores</p>
+         </aside>
+
+         <p>Welcome to Massive Gains Club. Our mission is to help our clients meet their fitness and nutrition goals.</p>
+
+         <p>If you have struggled with getting healthy and need the motivation and resources to make a healthy lifestyle change, contact us today. Our facility includes top-notch equipment, convenient group training classes and nutrition tips and information to keep you healthy.</p>
+
+         <p>We provide a FREE one-week membership so you can experience the benefits of our equipment, training classes, and nutrition planning. Contact us today to <span class="action">start your free trial!</span></p>
+      </section>
+
+      <!-- Gym overview: three cards in a CSS Grid, each card is an article -->
+      <div id="overview" class="grid">
+
+         <article class="card">
+            <h2>Gym Highlights</h2>
+            <img class="round" src="images/gym-floor.jpg" alt="Weight machines and free weights on the gym floor">
+            <ul>
+               <li>Free weights and dumbbells up to 100 lbs</li>
+               <li>Free wifi</li>
+               <li>Childcare room</li>
+               <li>Smoothie and protein bar</li>
+            </ul>
+         </article>
+
+         <article class="card">
+            <h2>Top 5 Programs</h2>
+            <ol>
+               <li>Nutrition Coaching</li>
+               <li>Olympic Lifting</li>
+               <li>Women's strength class</li>
+               <li>Cardio Endurance</li>
+               <li>Senior Fitness</li>
+            </ol>
+         </article>
+
+         <article class="card">
+            <h2>Meet Our Team</h2>
+            <img class="round" src="images/trainers.jpg" alt="Two people looking at a tablet in the gym">
+            <h3>Marko Gates</h3>
+            <p class="role">Head Strength Coach, Powerlifting and Strength Fundamentals</p>
+            <p>Marko has been coaching for 8 years and holds a certified strength and conditioning specialist credential. He started out as a competitive powerlifter and now helps members of every level build strength safely. His coaching approach is simple: master the form first, then add weight.</p>
+         </article>
+
+      </div>
+
+      <section id="guide">
+         <h2>Fitness Terms</h2>
+         <dl>
+            <dt>HIIT</dt>
+            <dd>Short for High-Intensity Interval Training. You do quick bursts of hard exercise, such as sprints or jump squats, with short rests in between. It burns a lot of calories in a short workout, often 20 to 30 minutes.</dd>
+
+            <dt>Personal Training</dt>
+            <dd>One-on-one coaching with a certified trainer. The trainer builds a workout plan around your goals, shows you proper form and keeps you accountable and on track.</dd>
+
+            <dt>Open Gym</dt>
+            <dd>Time when the gym is open for members to work out on their own, with no scheduled class. You can use any equipment and follow your own routine.</dd>
+         </dl>
+      </section>
+
+      <!-- Weekly hours table: Javascript fills in todayHours and highlights today's row -->
+      <section id="hours">
+         <h2>Weekly Hours of Operation</h2>
+         <p id="todayHours">Check the table below for our hours.</p>
+
+         <table id="hoursTable">
+            <caption>Massive Gains Club weekly schedule</caption>
+            <thead>
+               <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Opens</th>
+                  <th scope="col">Closes</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr><th scope="row">Monday</th><td>6:00am</td><td>6:00pm</td></tr>
+               <tr><th scope="row">Tuesday</th><td>6:00am</td><td>6:00pm</td></tr>
+               <tr><th scope="row">Wednesday</th><td>6:00am</td><td>6:00pm</td></tr>
+               <tr><th scope="row">Thursday</th><td>6:00am</td><td>6:00pm</td></tr>
+               <tr><th scope="row">Friday</th><td>6:00am</td><td>4:00pm</td></tr>
+               <tr><th scope="row">Saturday</th><td>8:00am</td><td>6:00pm</td></tr>
+               <tr><th scope="row">Sunday</th><td>Closed</td><td>Closed</td></tr>
+            </tbody>
+         </table>
+      </section>
+
+      <section id="visit">
+         <h2>Visit Us</h2>
+         <div class="visit-layout">
+
+            <address>
+               <strong>Massive Gains Club</strong><br>
+               1200 Iron Way<br>
+               Erie, PA 16501<br>
+               <a href="tel:8145559608">(814) 555-9608</a><br>
+               <a href="mailto:massivegains@club.net">massivegains@club.net</a>
+               <p class="social">
+                  <a class="external-link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                  <a class="external-link" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+               </p>
+            </address>
+
+            <iframe class="map" title="Map showing the location of Massive Gains Club"
+               src="https://www.openstreetmap.org/export/embed.html?bbox=-80.13%2C42.09%2C-80.04%2C42.16&amp;layer=mapnik&amp;marker=42.1292%2C-80.0851"></iframe>
+
+         </div>
+      </section>
+
+   </main>
+
+   <footer>
+      <h2>Image Credits</h2>
+     
+      <ul class="credits">
+         <li>Logo &mdash; Exaviann Gama &mdash; Canva &mdash; Own design</li>
+         <li>Hero banner &mdash; Victor Freitas &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/person-about-to-lift-the-barbel-WvDYdXDzkhs" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+         <li>Facility photo &mdash; Ambitious Studio &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/a-gym-filled-with-lots-of-machines-and-weights-1RNQ11ZODJM" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+         <li>Trainer photo &mdash; Vitaly Gariev &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/couple-looking-at-tablet-in-a-gym-pqtmyYDnzkg" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+      </ul>
+      <p>&copy; Copyright 2026. All Rights Reserved.</p>
+      <p><a href="mailto:massivegains@club.net">massivegains@club.net</a></p>
+   </footer>
+
+</div>
+
+</body>
+</html>

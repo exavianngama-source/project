@@ -1,0 +1,717 @@
+/*
+Author: Exaviann Gama
+Date: 12/17/26
+Project: Massive Gains Club - Final Project
+
+Colors used (three CSS color formats):
+   name: black, white
+   rgb:  rgb(64, 64, 64)   = dark gray (card borders, table header)
+   hsl:  hsl(120, 100%, 20%) = dark green (headings, links, active nav)
+*/
+
+
+/* CSS Reset   */
+body, header, nav, main, footer, h1, div, img, ul, figure, figcaption, section, article, aside {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+
+/*  Body and Images  */
+body {
+	background-color: black;
+	font-family: 'Roboto Slab', serif;
+}
+
+/* Responsive images, never wider than their container, height adjusts */
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+h1, h2, h3 {
+	font-family: 'Francois One', sans-serif;
+	font-weight: normal;
+}
+
+#container {
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+/*  Header: mobile first, logo on top, name and tagline centered underneath  */
+header {
+	background-color: black;
+	color: white;
+	text-align: center;
+	padding: 1em 0;
+}
+
+header img {
+	width: 110px;
+	margin: 0 auto;
+}
+
+header h1 {
+	font-size: 2em;
+	margin-top: 0.25em;
+}
+
+.tagline {
+	margin: 0.25em 0 0 0;
+}
+
+
+/*  Navigation (mobile: stacked list with a line between links)  */
+nav {
+	padding: 1%;
+	margin-bottom: 1%;
+}
+
+nav ul {
+	list-style-type: none;
+	text-align: center;
+}
+
+nav li {
+	font-size: 1.5em;
+	font-family: 'Francois One', sans-serif;
+	border-top: 1px solid white;
+}
+
+nav li:first-child {
+	border-top: none;
+}
+
+nav li a {
+	display: block;
+	color: white;
+	padding: 0.5em 1em;
+	text-decoration: none;
+}
+
+nav li a:hover {
+	background-color: rgb(64, 64, 64);
+}
+
+nav li a.active {
+	background-color: hsl(120, 100%, 20%);
+}
+
+
+/*  Hero Banner  */
+/* object-fit crops the photo to fit the fixed height without squishing it */
+#hero img {
+	width: 100%;
+	height: 220px;
+	object-fit: cover;
+}
+
+#hero figcaption {
+	color: white;
+	font-size: 0.9em;
+	font-style: italic;
+	padding: 0.5em 2%;
+	opacity: 0.8;
+}
+
+
+/*  Main Content  */
+main {
+	background-color: white;
+	padding: 4%;
+	font-size: 1.15em;
+}
+
+main h2 {
+	color: hsl(120, 100%, 20%);
+	text-shadow: 1px 1px 2px gray;
+}
+
+
+main ul, main ol {
+	padding-left: 1.5em;
+}
+
+main section {
+	margin-bottom: 2em;
+}
+
+main a {
+	color: hsl(120, 100%, 20%);
+}
+
+.external-link {
+	font-weight: bold;
+	text-decoration: none;
+	margin-right: 1em;
+}
+
+
+.action {
+	font-size: 1.35em;
+	color: hsl(120, 100%, 20%);
+	font-weight: bold;
+}
+
+
+/*  Our Story & Aside   */
+/* Mobile: flex column with order puts the aside below the paragraphs */
+#story {
+	display: flex;
+	flex-direction: column;
+}
+
+.spotlight {
+	order: 1;
+	background-color: hsl(0, 0%, 94%);
+	border-left: 6px solid hsl(120, 100%, 20%);
+	padding: 1em;
+	margin-top: 0.5em;
+}
+
+.author {
+	font-weight: bold;
+}
+
+
+.clearfix::after {
+	content: "";
+	display: block;
+	clear: both;
+}
+
+
+/*  Gym Overview Cards  */
+/* Mobile one column. Grid columns are added in the 1024px media query */
+.grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1em;
+	margin-bottom: 2em;
+}
+
+.card {
+	border: 1px solid rgb(64, 64, 64);
+	padding: 1em;
+	box-shadow: 4px 4px 8px gray;
+}
+
+.card img {
+	width: 100%;
+	height: 180px;
+	object-fit: cover;
+	margin-bottom: 1em;
+}
+
+.round {
+	border-radius: 8px;
+}
+
+.role {
+	font-style: italic;
+}
+
+
+/* Fitness Terms  */
+#guide dl, #faq dl {
+	border: 1px solid rgb(64, 64, 64);
+	padding: 1em;
+}
+
+#guide dt, #faq dt {
+	font-weight: bold;
+}
+
+#guide dd, #faq dd {
+	margin: 0 0 1em 0;
+}
+
+
+/*  Hours Table  */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 2px solid rgb(64, 64, 64);
+}
+
+caption {
+	text-align: left;
+	font-style: italic;
+	padding-bottom: 0.5em;
+}
+
+th, td {
+	border: 1px solid rgb(64, 64, 64);
+	padding: 0.5em;
+	text-align: left;
+}
+
+thead th {
+	background-color: rgb(64, 64, 64);
+	color: white;
+}
+
+/* Alternating row colors */
+tbody tr:nth-child(even) {
+	background-color: hsl(0, 0%, 94%);
+}
+
+tbody tr.today {
+	background-color: hsl(120, 60%, 85%);
+	font-weight: bold;
+}
+
+#todayHours {
+	font-weight: bold;
+}
+
+
+/* === Visit Us === */
+address {
+	font-style: normal;
+	line-height: 1.6;
+}
+
+.map {
+	display: block;
+	border: 2px solid black;
+	width: 100%;
+	height: 300px;
+	margin-top: 1em;
+}
+
+
+/*  Footer and Image Credits  */
+footer {
+	padding: 1em 0;
+}
+
+footer h2 {
+	color: white;
+	font-size: 1.2em;
+	text-align: center;
+}
+
+.credits {
+	list-style-type: none;
+	color: white;
+	font-size: 0.75em;
+	text-align: center;
+	padding: 0.5em 1em;
+}
+
+.credits li {
+	overflow-wrap: anywhere;
+	margin-bottom: 0.5em;
+}
+
+.credits a {
+	color: white;
+}
+
+footer p {
+	font-size: 0.75em;
+	text-align: center;
+	color: white;
+	padding: 0 1em;
+}
+
+footer p a {
+	color: white;
+	text-decoration: none;
+}
+
+
+/*  Tablet and Desktop: 600px and wider  */
+@media screen and (min-width: 600px) {
+
+	header {
+		display: flex;
+		align-items: center;
+		text-align: left;
+		padding: 1em 2%;
+		position: -webkit-sticky;
+		position: sticky;
+		top: 0;
+	}
+
+	header img {
+		margin: 0;
+	}
+
+	.brand {
+		margin-left: 1.5em;
+	}
+
+	nav ul {
+		display: flex;
+	}
+
+	nav li {
+		flex: 1 1 0;
+		font-size: 1.2em;
+		border-top: none;
+		border-left: 1px solid white;
+	}
+
+	nav li:first-child {
+		border-left: none;
+	}
+
+	#hero img {
+		height: 350px;
+	}
+
+	/* Aside floats to the right of the story, clearfix  clears it */
+	#story {
+		display: block;
+	}
+
+	.spotlight {
+		float: right;
+		width: 35%;
+		margin: 0 0 1em 2em;
+	}
+
+	#guide dl, #faq dl {
+		display: grid;
+		grid-template-columns: 12em 1fr;
+	}
+
+	.visit-layout {
+		display: grid;
+		grid-template-columns: 1fr 1.3fr;
+		gap: 2em;
+	}
+
+	.map {
+		margin-top: 0;
+	}
+}
+
+
+/*  Desktop: 1024px and wider  */
+@media screen and (min-width: 1024px) {
+
+	.grid {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2%;
+	}
+}
+
+
+/*  Registration Page Form  */
+fieldset {
+	border: 1px solid #bbb;
+	border-radius: 6px;
+	padding: 1em;
+	margin-bottom: 1.25em;
+}
+
+legend {
+	font-family: 'Francois One', Arial, sans-serif;
+	font-size: 1.2em;
+	color: hsl(120, 100%, 20%);
+	padding: 0 0.5em;
+}
+
+.required-note {
+	font-size: 0.85em;
+	margin-bottom: 1em;
+}
+
+.form-group {
+	margin-bottom: 1em;
+	text-align: left;
+}
+
+label, .field-label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 0.35em;
+}
+
+/* Inputs: full width, visible border,box-sizing keeps padding inside the 100% width */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.65em;
+	font-family: 'Roboto Slab', Georgia, serif;
+	font-size: 1em;
+	border: 2px solid #ccc;
+	border-radius: 5px;
+	background-color: #fff;
+}
+
+/* Focus state: green border and a light green background when a field is selected */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+	border-color: hsl(120, 100%, 20%);
+	outline: none;
+	background-color: hsl(120, 40%, 96%);
+}
+
+.radio-group, .checkbox-group {
+	margin-bottom: 0.5em;
+}
+
+.radio-group input, .checkbox-group input {
+	margin-right: 0.5em;
+}
+
+.radio-group label, .checkbox-group label {
+	display: inline;
+	font-weight: normal;
+}
+
+#plan-price {
+	display: block;
+	margin-top: 0.5em;
+	font-weight: bold;
+	color: hsl(120, 100%, 20%);
+}
+
+.btn {
+	background-color: hsl(120, 100%, 20%);
+	color: white;
+	font-family: 'Francois One', Arial, sans-serif;
+	font-size: 1.2em;
+	padding: 0.65em 1.5em;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	display: inline-block;
+}
+
+.btn:hover,
+.btn:focus {
+	background-color: rgb(64, 64, 64);
+}
+
+.btn-reset {
+	background-color: gray;
+	margin-left: 0.5em;
+}
+
+.contact-link {
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.contact-link:hover {
+	text-decoration: underline;
+}
+
+
+/*  Registration Page: Error and Success Messages, Javascript adds and removes these  */
+/* Red text under a field. min-height saves a line of space for it, so the page doesn't jump when an error appears or disappears */
+.error {
+	display: block;
+	min-height: 1.4em;
+	color: hsl(0, 70%, 40%);
+	font-weight: bold;
+	font-size: 0.9em;
+	margin-top: 0.25em;
+}
+
+/* Red border on a field that failed validation */
+input.invalid,
+select.invalid,
+textarea.invalid {
+	border-color: hsl(0, 70%, 40%);
+	background-color: hsl(0, 70%, 96%);
+}
+
+.form-message:empty {
+	display: none;
+}
+
+.form-message {
+	padding: 1em;
+	font-weight: bold;
+	margin-bottom: 1em;
+}
+
+.form-message.error {
+	min-height: 0;
+	margin-top: 0;
+	font-size: 1em;
+	background-color: hsl(0, 70%, 95%);
+	border: 2px solid hsl(0, 70%, 40%);
+}
+
+.form-message.success {
+	color: hsl(120, 100%, 20%);
+	background-color: hsl(120, 60%, 92%);
+	border: 2px solid hsl(120, 100%, 20%);
+}
+
+
+/*  Registration Page: Aside, Plans and Table  */
+.benefits {
+	background-color: hsl(0, 0%, 94%);
+	border-left: 6px solid hsl(120, 100%, 20%);
+	padding: 1em;
+	margin-top: 1em;
+}
+
+.price {
+	font-size: 1.3em;
+	font-weight: bold;
+	color: hsl(120, 100%, 20%);
+}
+
+.select-plan {
+	margin-top: 1em;
+	width: 100%;
+}
+
+/* Lets the 4-column table scroll sideways on a small phone instead of breaking the page */
+.table-wrap {
+	overflow-x: auto;
+}
+
+
+/*  Registration Page: Desktop layout 1024px and wider  */
+@media screen and (min-width: 1024px) {
+
+	.join-layout {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		gap: 2em;
+		align-items: start;
+	}
+
+	.benefits {
+		margin-top: 0;
+	}
+}
+
+
+/*  Creativity Page: BMI Calculator  */
+.btn-full {
+	width: 100%;
+	margin-bottom: 0.5em;
+}
+
+/* Result area: dashed box that Javascript fills in */
+.result-area {
+	display: block;
+	margin-top: 1em;
+	padding: 1.5em;
+	text-align: center;
+	border: 2px dashed rgb(64, 64, 64);
+	border-radius: 6px;
+	background-color: hsl(0, 0%, 94%);
+}
+
+.result-area strong {
+	font-size: 1.5em;
+	color: hsl(120, 100%, 20%);
+}
+
+.note {
+	font-size: 0.85em;
+	font-style: italic;
+	margin-top: 1em;
+}
+
+
+/* Creativity Page: Training Gallery, mobile makes it one column  */
+.gallery-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1em;
+	margin-bottom: 2em;
+}
+
+.gallery-grid img {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+}
+
+.gallery-grid figcaption {
+	font-style: italic;
+	text-align: center;
+	margin-top: 0.5em;
+}
+
+
+/*  Creativity Page: Daily Motivation and Weekly Challenge  */
+blockquote {
+	margin: 0 0 0.5em 0;
+	padding: 0.5em 1em;
+	border-left: 6px solid hsl(120, 100%, 20%);
+	font-size: 1.3em;
+	font-style: italic;
+}
+
+.quote-author {
+	margin-bottom: 1em;
+}
+
+.btn-outline {
+	background-color: white;
+	color: hsl(120, 100%, 20%);
+	border: 2px solid hsl(120, 100%, 20%);
+}
+
+.btn-outline:hover,
+.btn-outline:focus {
+	background-color: hsl(120, 100%, 20%);
+	color: white;
+}
+
+#challenge ol {
+	padding-left: 1.5em;
+}
+
+#challenge li {
+	margin-bottom: 0.5em;
+}
+
+
+/*  Creativity Page: Tablet 600px and wider  */
+@media screen and (min-width: 600px) {
+
+	.bmi-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1em;
+	}
+
+	.gallery-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+
+/*  Creativity Page: Desktop 1024px and wider */
+@media screen and (min-width: 1024px) {
+
+	.gallery-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.motivation-layout {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2em;
+		align-items: start;
+	}
+}

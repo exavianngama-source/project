@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- Exaviann Gama
+Final Project - Massive Gains Club
+Creativity page -->
+<html lang="en">
+<head>
+	<title>Creativity Page | Massive Gains Club</title>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="css/styles.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Francois+One&amp;family=Roboto+Slab:wght@100..900&amp;display=swap" rel="stylesheet">
+	<link rel="icon" href="favicon.ico">
+	<script src="js/script.js" defer></script>
+</head>
+<body>
+
+	<div id="container">
+
+		<header>
+			<a href="index.html"><img src="images/logo.png" alt="Massive Gains Club logo"></a>
+			<div class="brand">
+				<h1>Massive Gains Club</h1>
+				<p class="tagline">Build strength. Build habits.</p>
+			</div>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="index.html">About Us</a></li>
+				<li><a href="register.html">Membership Registration</a></li>
+				<li><a href="creativity.html" class="active" aria-current="page">Creativity Page</a></li>
+			</ul>
+		</nav>
+
+		<figure id="hero">
+			<img src="images/creativity-hero.jpg" alt="battle rope workout">
+			<figcaption>High Intensity Training</figcaption>
+		</figure>
+
+		<main>
+
+			<section id="train-intro" class="card">
+				<h2>Train Your Way</h2>
+				<p>Our BMI calculator gives you an idea of your current physical state by using your height and weight to find your Body Mass Index and the range it falls in. Add your activity level and you'll also get a tip on where to start, whether that's Nutrition Coaching, Cardio Endurance, or Strength Training. BMI is only one number and doesn't measure muscle, so use it as a starting point and talk with one of our coaches to build a plan that fits your goals.</p>
+			</section>
+
+			<section id="tools" class="card">
+				<h2>Fitness Tools</h2>
+
+				<h3>BMI Calculator</h3>
+				<p>Enter your height and weight, then click Calculate to see your BMI and its range.</p>
+
+				<!--
+					BMI Calculator Structure:
+					1. Height and weight (required) 
+					2. Age and activity level (optional)
+					3. Calculate button (submit) and clear button (reset)
+					4. Result area: Javascript writes the BMI, the range, and a tip here without reloading the page
+				-->
+				<form id="bmi-form" action="#" method="post" novalidate>
+
+					<div class="bmi-row">
+						<div class="form-group">
+							<label for="height">Height (inches): *</label>
+							<input type="number" id="height" name="height" min="36" max="96" placeholder="68" aria-describedby="height-error" required>
+							<span class="error" id="height-error"></span>
+						</div>
+
+						<div class="form-group">
+							<label for="weight">Weight (lbs): *</label>
+							<input type="number" id="weight" name="weight" min="50" max="700" placeholder="165" aria-describedby="weight-error" required>
+							<span class="error" id="weight-error"></span>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="bmi-age">Age:</label>
+						<input type="number" id="bmi-age" name="bmi-age" min="16" max="99" placeholder="25">
+					</div>
+
+					<div class="form-group">
+						<label for="activity">Activity Level:</label>
+						<select id="activity" name="activity">
+							<option value="">-- Optional --</option>
+							<option value="low">Low (little or no exercise)</option>
+							<option value="medium">Medium (exercise 1 to 3 days a week)</option>
+							<option value="high">High (exercise 4 or more days a week)</option>
+						</select>
+					</div>
+
+					<button type="submit" class="btn btn-full">Calculate</button>
+					<button type="reset" class="btn btn-reset">Clear</button>
+
+				</form>
+
+				<!-- Result area Javascript fills this in -->
+				<output id="bmi-result" for="height weight" class="result-area">Your BMI and range will appear here.</output>
+
+				<p class="note">BMI is a quick screening number, not a diagnosis. Talk with a doctor or one of our coaches before starting a new program.</p>
+			</section>
+
+			<!-- Training gallery: four figures with captions in a CSS Grid -->
+			<section id="gallery">
+				<h2>Training Gallery</h2>
+				<div class="gallery-grid">
+
+					<figure>
+						<img src="images/gallery-1.jpg" alt="Gym members bonding" class="round">
+						<figcaption>All positive and welcoming vibes in our Group Classes</figcaption>
+					</figure>
+
+					<figure>
+						<img src="images/gallery-2.jpg" alt="Women lifting" class="round">
+						<figcaption>Our women's training class</figcaption>
+					</figure>
+
+					<figure>
+						<img src="images/gallery-3.jpg" alt="cardio class" class="round">
+						<figcaption>Our Cardio Group Class</figcaption>
+					</figure>
+
+					<figure>
+						<img src="images/gallery-4.jpg" alt="senior class" class="round">
+						<figcaption>Our Senior class in action</figcaption>
+					</figure>
+
+				</div>
+			</section>
+
+			<!-- Motivation and weekly challenge: two cards side by side on desktop, stacked on mobile -->
+			<div class="motivation-layout">
+
+				<section id="motivation" class="card">
+					<h2>Daily Motivation</h2>
+					<!-- JavaScript swaps the quote and the author when New quote is clicked -->
+					<blockquote id="quote-box">
+						<p id="quote-text">Strong is built one rep at a time.</p>
+					</blockquote>
+					<p class="quote-author">&mdash; <cite id="quote-author">Coach Marko Gates</cite></p>
+					<button type="button" id="new-quote" class="btn btn-outline">New quote</button>
+				</section>
+
+				<section id="challenge" class="card">
+					<h2>Weekly Challenge</h2>
+					<ol>
+						<li>Day 1 task: 50 bodyweight squats</li>
+						<li>Day 2 task: 30 minute bike ride</li>
+						<li>Day 3 task:100 jumping jacks</li>
+						<li>Day 4 task: 10k steps</li>
+						<li>Day 5 task: Make sure to get 8 hours of sleep</li>
+					</ol>
+				</section>
+
+			</div>
+
+		</main>
+
+		<footer>
+			<h2>Image Credits</h2>
+			<ul class="credits">
+				<li>Logo &mdash; Exaviann Gama &mdash; Canva &mdash; Own design</li>
+				<li>Hero banner &mdash; Karsten Winegeart &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/man-exercising-with-battle-ropes-outdoors-0Wra5YYVQJE" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+				<li>Gallery 1 &mdash; Victor Freitas &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/man-fist-bump-to-man-laying-on-ground-nlZTjUZX2qo" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+				<li>Gallery 2 &mdash; Land O'Lakes, Inc. &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/woman-lifting-weights-in-a-gym-IYLLF511aOY" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+				<li>Gallery 3 &mdash; Gabin Vallet &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/man-in-black-t-shirt-and-black-shorts-running-on-road-during-daytime-J154nEkpzlQ" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+				<li>Gallery 4 &mdash; Centre for Ageing Better &mdash; Unsplash &mdash; <a href="https://unsplash.com/photos/women-dancing-with-colorful-flowing-fabric-H_wN1iJHhDA" target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+			</ul>
+			<p>&copy; Copyright 2026. All Rights Reserved.</p>
+			<p><a href="mailto:massivegains@club.net">massivegains@club.net</a></p>
+		</footer>
+
+	</div>
+
+</body>
+</html>

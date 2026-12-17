@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!-- Exaviann Gama 
+Final Project - Massive Gains Club
+Membership Registration page -->
+<html lang="en">
+<head>
+	<title>Membership Registration | Massive Gains Club</title>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="css/styles.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Francois+One&amp;family=Roboto+Slab:wght@100..900&amp;display=swap" rel="stylesheet">
+	<link rel="icon" href="favicon.ico">
+	<script src="js/script.js" defer></script>
+</head>
+<body>
+
+	<div id="container">
+
+		<header>
+			<a href="index.html"><img src="images/logo.png" alt="Massive Gains Club logo"></a>
+			<div class="brand">
+				<h1>Massive Gains Club</h1>
+				<p class="tagline">Build strength. Build habits.</p>
+			</div>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="index.html">About Us</a></li>
+				<li><a href="register.html" class="active" aria-current="page">Membership Registration</a></li>
+				<li><a href="creativity.html">Creativity Page</a></li>
+			</ul>
+		</nav>
+
+		<figure id="hero">
+			<img src="images/join-hero.jpg" alt="Strength training class working out in the gym">
+			<figcaption>Our strength training class in action</figcaption>
+		</figure>
+
+		<main>
+
+			<section id="join-intro" class="card">
+				<h2>Join Massive Gains Club</h2>
+				<p>Whether you're picking up a dumbbell for the first time or chasing a new personal record, Massive Gains Club gives you the tools and support to get there. Members get full access to our free weights, our smoothie and protein bar, and classes like Olympic Lifting, Women's Strength and Senior Fitness. Busy parents can also use our childcare room.</p>
+			</section>
+
+			<section id="registration-section" class="card">
+				<h2>Online Membership Registration Form</h2>
+
+				<div class="join-layout">
+
+					<!--
+						Registration Form Structure:
+						1. Personal Information: full name, email, phone, and age
+						2. Membership Details: membership type, select start date, and workout time 
+						3. Fitness Goals: optional checkboxes plus a goals text area
+						4. Emergency Contact: contact name and phone
+						5. Terms checkbox, then the Register and Reset buttons
+						novalidate turns off the browser's checks so my Javascript does the validating.
+						Each empty <span class="error"> under a field is where Javascript shows that field's error message.
+					-->
+					<form id="registration-form" action="#" method="post" novalidate>
+
+						<!-- Javascript puts the overall error or success message here -->
+						<p id="form-message" class="form-message" role="alert"></p>
+
+						<p class="required-note">Required fields are marked *</p>
+
+						<fieldset>
+							<legend>Personal Information</legend>
+
+							<div class="form-group">
+								<label for="full-name">Full Name: *</label>
+								<input type="text" id="full-name" name="full-name" placeholder="Enter your full name" autocomplete="name" aria-describedby="full-name-error" required>
+								<span class="error" id="full-name-error"></span>
+							</div>
+
+							<div class="form-group">
+								<label for="email">Email Address: *</label>
+								<input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="email-error" required>
+								<span class="error" id="email-error"></span>
+							</div>
+
+							<div class="form-group">
+								<label for="phone">Phone Number: *</label>
+								<input type="tel" id="phone" name="phone" placeholder="(814) 555-0100" autocomplete="tel" aria-describedby="phone-error" required>
+								<span class="error" id="phone-error"></span>
+							</div>
+
+							<div class="form-group">
+								<label for="age">Age (16 to 99): *</label>
+								<input type="number" id="age" name="age" min="16" max="99" placeholder="25" aria-describedby="age-error" required>
+								<span class="error" id="age-error"></span>
+							</div>
+						</fieldset>
+
+						<fieldset>
+							<legend>Membership Details</legend>
+
+							<div class="form-group">
+								<label for="membership-type">Membership Type: *</label>
+								<select id="membership-type" name="membership-type" aria-describedby="membership-type-error" required>
+									<option value="">-- Select a Membership --</option>
+									<option value="monthly">Monthly</option>
+									<option value="annual">Annual</option>
+									<option value="student">Student</option>
+									<option value="senior">Senior</option>
+								</select>
+								<!-- Javascript changes this text when the membership type changes -->
+								<output id="plan-price" for="membership-type">Select a plan to see the price.</output>
+								<span class="error" id="membership-type-error"></span>
+							</div>
+
+							<div class="form-group">
+								<label for="start-date">Preferred Start Date: *</label>
+								<input type="date" id="start-date" name="start-date" aria-describedby="start-date-error" required>
+								<span class="error" id="start-date-error"></span>
+							</div>
+
+							<div class="form-group">
+								<p class="field-label">Preferred Workout Time: *</p>
+								<div class="radio-group">
+									<input type="radio" id="time-morning" name="workout-time" value="morning">
+									<label for="time-morning">Morning (6am &ndash; 11am)</label>
+								</div>
+								<div class="radio-group">
+									<input type="radio" id="time-afternoon" name="workout-time" value="afternoon">
+									<label for="time-afternoon">Afternoon (11am &ndash; 4pm)</label>
+								</div>
+								<div class="radio-group">
+									<input type="radio" id="time-evening" name="workout-time" value="evening">
+									<label for="time-evening">Evening (4pm &ndash; 6pm)</label>
+								</div>
+								<span class="error" id="workout-time-error"></span>
+							</div>
+						</fieldset>
+
+						<fieldset>
+							<legend>Fitness Goals</legend>
+
+							<!-- Optional quick picks (not validated) -->
+							<div class="checkbox-group">
+								<input type="checkbox" id="goal-weight-loss" name="goal-quick-pick" value="weight-loss">
+								<label for="goal-weight-loss">Weight loss</label>
+							</div>
+							<div class="checkbox-group">
+								<input type="checkbox" id="goal-strength" name="goal-quick-pick" value="strength">
+								<label for="goal-strength">Strength training</label>
+							</div>
+							<div class="checkbox-group">
+								<input type="checkbox" id="goal-cardio" name="goal-quick-pick" value="cardio">
+								<label for="goal-cardio">Cardio endurance</label>
+							</div>
+							<div class="checkbox-group">
+								<input type="checkbox" id="goal-classes" name="goal-quick-pick" value="classes">
+								<label for="goal-classes">Group classes</label>
+							</div>
+
+							<div class="form-group">
+								<label for="goals">Tell Us About Your Fitness Goals: *</label>
+								<textarea id="goals" name="goals" rows="4" placeholder="Injuries, experience level, or questions (at least 10 characters)..." aria-describedby="goals-error" required></textarea>
+								<span class="error" id="goals-error"></span>
+							</div>
+						</fieldset>
+
+						<fieldset>
+							<legend>Emergency Contact</legend>
+
+							<div class="form-group">
+								<label for="emergency-name">Contact Name: *</label>
+								<input type="text" id="emergency-name" name="emergency-name" placeholder="Enter their full name" aria-describedby="emergency-name-error" required>
+								<span class="error" id="emergency-name-error"></span>
+							</div>
+
+							<div class="form-group">
+								<label for="emergency-phone">Contact Phone: *</label>
+								<input type="tel" id="emergency-phone" name="emergency-phone" placeholder="(814) 555-0100" aria-describedby="emergency-phone-error" required>
+								<span class="error" id="emergency-phone-error"></span>
+							</div>
+						</fieldset>
+
+						<div class="form-group checkbox-group">
+							<input type="checkbox" id="terms" name="terms" aria-describedby="terms-error" required>
+							<label for="terms">I agree to the Massive Gains Club membership terms and liability waiver. *</label>
+							<span class="error" id="terms-error"></span>
+						</div>
+
+						<button type="submit" class="btn">Register</button>
+						<button type="reset" class="btn btn-reset">Reset</button>
+
+					</form>
+
+					<aside class="benefits">
+						<h3>Member Benefits</h3>
+						<ul>
+							<li>No sign-up fee when registering online</li>
+							<li>Monthly progress check-ins with a trainer</li>
+							<li>Guest passes with standard membership</li>
+							<li>Access to all group classes</li>
+						</ul>
+						<h3>Questions about joining?</h3>
+						<p>
+							<a href="tel:8145559608" class="contact-link">(814) 555-9608</a><br>
+							<a href="mailto:massivegains@club.net" class="contact-link">massivegains@club.net</a>
+						</p>
+					</aside>
+
+				</div>
+			</section>
+
+			<!-- Grid section for the three membership plans. The Select plan buttons fill in the form, Javascript helps with this-->
+			<section id="plans">
+				<h2>Membership Plans</h2>
+				<div class="grid">
+
+					<article class="card">
+						<h3>Monthly</h3>
+						<p class="price">$29 / month</p>
+						<ul>
+							<li>Full gym access during open hours</li>
+							<li>Unlimited group classes</li>
+							<li>One free personal training session a month</li>
+						</ul>
+						<button type="button" class="btn select-plan" data-plan="monthly">Select plan</button>
+					</article>
+
+					<article class="card">
+						<h3>Annual</h3>
+						<p class="price">$299 / year</p>
+						<ul>
+							<li>Everything in monthly, saves $49 a year</li>
+							<li>Unlimited guest passes</li>
+							<li>Free protein drinks at protein bar</li>
+						</ul>
+						<button type="button" class="btn select-plan" data-plan="annual">Select plan</button>
+					</article>
+
+					<article class="card">
+						<h3>Student / Senior</h3>
+						<p class="price">$19 / month</p>
+						<ul>
+							<li>Full gym access and group classes</li>
+							<li>Valid student ID or age 60+ required</li>
+							<li>Cancel anytime within 30 days</li>
+						</ul>
+						<button type="button" class="btn select-plan" data-plan="student">Select plan</button>
+					</article>
+
+				</div>
+			</section>
+
+			<section id="compare-section" class="card">
+				<h2>Compare Plans</h2>
+				<div class="table-wrap">
+					<table>
+						<caption>Plan Comparison and Policies</caption>
+						<thead>
+							<tr>
+								<th scope="col">Feature</th>
+								<th scope="col">Monthly</th>
+								<th scope="col">Annual</th>
+								<th scope="col">Student / Senior</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Price</th>
+								<td>$29 / month</td>
+								<td>$299 / year</td>
+								<td>$19 / month</td>
+							</tr>
+							<tr>
+								<th scope="row">Gym Access</th>
+								<td>Yes</td>
+								<td>Yes</td>
+								<td>Yes</td>
+							</tr>
+							<tr>
+								<th scope="row">Group Classes</th>
+								<td>Yes</td>
+								<td>Yes</td>
+								<td>Yes</td>
+							</tr>
+							<tr>
+								<th scope="row">Personal Training Session</th>
+								<td>1 free per month</td>
+								<td>1 free per month</td>
+								<td>No</td>
+							</tr>
+							<tr>
+								<th scope="row">Guest Passes</th>
+								<td>Yes</td>
+								<td>Unlimited</td>
+								<td>No</td>
+							</tr>
+							<tr>
+								<th scope="row">Free Protein Drinks</th>
+								<td>No</td>
+								<td>Yes</td>
+								<td>No</td>
+							</tr>
+							<tr>
+								<th scope="row">Cancellation</th>
+								<td>30 days notice</td>
+								<td>Refund within 14 days</td>
+								<td>Anytime within 30 days</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="faq">
+				<h2>Membership FAQ</h2>
+				<dl>
+					<dt>Cancellation policy</dt>
+					<dd>Monthly and Student / Senior members can cancel at any time by giving 30 days notice at the front desk or by email at massivegains@club.net. Annual members can cancel for a full refund within 14 days of signing up. After 14 days, the annual plan runs until the end of the membership year.</dd>
+
+					<dt>Freezing membership</dt>
+					<dd>You can freeze your membership for up to 3 months per year for travel, injury or other personal reasons. Ask at the front desk or email us at least 7 days before the freeze starts. No fees are charged while your membership is frozen.</dd>
+
+					<dt>Age requirements</dt>
+					<dd>Members must be at least 16 years old to join. Members who are 16 or 17 need a parent or guardian to sign the membership terms and liability waiver in person at the front desk.</dd>
+				</dl>
+			</section>
+
+			<section id="questions" class="card">
+				<h2>Questions? Contact Us</h2>
+				<div class="visit-layout">
+
+					<address>
+						<strong>Massive Gains Club</strong><br>
+						1200 Iron Way<br>
+						Erie, PA 16501<br>
+						Phone: <a href="tel:8145559608" class="contact-link">(814) 555-9608</a><br>
+						Email: <a href="mailto:massivegains@club.net" class="contact-link">massivegains@club.net</a>
+					</address>
+
+					<div>
+						<h3>Front Desk Hours</h3>
+						<p>
+							Mon &ndash; Thu: 6:00am &ndash; 6:00pm<br>
+							Friday: 6:00am &ndash; 4:00pm<br>
+							Saturday: 8:00am &ndash; 6:00pm<br>
+							Sunday: Closed
+						</p>
+					</div>
+
+				</div>
+			</section>
+
+		</main>
+
+		<footer>
+			<h2>Image Credits</h2>
+			
+			<ul class="credits">
+				<li>Logo &mdash; Exaviann Gama &mdash; Canva &mdash; Own design</li>
+				<li>Hero banner &mdash; Sam Moghadam &mdash; Unsplash &mdash; <a href=https://unsplash.com/photos/woman-in-black-tank-top-and-black-leggings-doing-exercise-vOZP2LojrHI target="_blank" rel="noopener">View original</a> &mdash; Unsplash License</li>
+			</ul>
+			<p>&copy; Copyright 2026. All Rights Reserved.</p>
+			<p><a href="mailto:massivegains@club.net">massivegains@club.net</a></p>
+		</footer>
+
+	</div>
+
+</body>
+</html>
